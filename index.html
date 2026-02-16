@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonface Luvisia | Cyber Security Expert</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+  --bg:#0a0f1c;
+  --text:white;
+  --neon:#00f2fe;
+}
+
+body.light{
+  --bg:#f4f4f4;
+  --text:#111;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+header{
+  position:fixed;
+  width:100%;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(8px);
+  z-index:1000;
+}
+
+header h2{
+  font-family:'Orbitron',sans-serif;
+  color:var(--neon);
+}
+
+nav a{
+  margin-left:20px;
+  color:var(--text);
+  text-decoration:none;
+}
+
+.toggle{
+  cursor:pointer;
+  margin-left:20px;
+}
+
+section{
+  padding:120px 8%;
+  min-height:100vh;
+}
+
+.hero h1{
+  font-size:45px;
+  font-family:'Orbitron',sans-serif;
+}
+
+.hero span{
+  color:var(--neon);
+}
+
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:10px 25px;
+  border:2px solid var(--neon);
+  border-radius:25px;
+  color:var(--neon);
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:var(--neon);
+  color:#000;
+  box-shadow:0 0 20px var(--neon);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  padding:20px;
+  border:1px solid rgba(0,242,254,0.3);
+  border-radius:15px;
+  background:rgba(255,255,255,0.05);
+  transition:.3s;
+}
+
+.card:hover{
+  box-shadow:0 0 20px var(--neon);
+  transform:translateY(-5px);
+}
+
+.stats{
+  display:flex;
+  justify-content:space-around;
+  margin-top:40px;
+  text-align:center;
+}
+
+.stat h3{
+  font-size:30px;
+  color:var(--neon);
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  max-width:500px;
+}
+
+form input,form textarea{
+  margin-bottom:15px;
+  padding:10px;
+  border:none;
+  border-radius:5px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  border-top:1px solid var(--neon);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+  <h2>Bonface Luvisia</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+    <span class="toggle" onclick="toggleMode()"><i class="fas fa-adjust"></i></span>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Hello, I'm <span>Bonface Luvisia</span></h1>
+  <p style="margin-top:15px;max-width:700px;">
+    IT Guru | Ethical Hacker | Cyber Security Specialist | Secure Software Developer.
+    I design, secure, and test enterprise-grade systems, ensuring digital infrastructures 
+    remain resilient against modern cyber threats.
+  </p>
+  <a href="cv.pdf" download class="btn">Download CV</a>
+
+  <div class="stats">
+    <div class="stat">
+      <h3 id="projects">0</h3>
+      <p>Projects Secured</p>
+    </div>
+    <div class="stat">
+      <h3 id="clients">0</h3>
+      <p>Clients Served</p>
+    </div>
+    <div class="stat">
+      <h3 id="experience">0</h3>
+      <p>Years Experience</p>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Enterprise Security Audit</h3>
+      <p>Performed vulnerability assessments and penetration testing.</p>
+    </div>
+    <div class="card">
+      <h3>Secure Web App</h3>
+      <p>Developed encrypted authentication systems and API security.</p>
+    </div>
+    <div class="card">
+      <h3>Cloud Infrastructure</h3>
+      <p>Designed secure AWS/Azure cloud deployments with monitoring.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form onsubmit="submitForm(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button class="btn">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Bonface Luvisia | Ethical Hacker | Cyber Security Expert
+</footer>
+
+<script>
+// DARK/LIGHT MODE
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+// MATRIX RAIN
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+const letters="01";
+const fontSize=14;
+const columns=canvas.width/fontSize;
+const drops=Array(Math.floor(columns)).fill(1);
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#0f0";
+  ctx.font=fontSize+"px monospace";
+  drops.forEach((y,i)=>{
+    const text=letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text,i*fontSize,y*fontSize);
+    if(y*fontSize>canvas.height && Math.random()>0.975) drops[i]=0;
+    drops[i]++;
+  });
+}
+setInterval(draw,33);
+
+// COUNTER ANIMATION
+function animateValue(id,end,duration){
+  let start=0;
+  let range=end-start;
+  let increment=end>start?1:-1;
+  let stepTime=Math.abs(Math.floor(duration/range));
+  let obj=document.getElementById(id);
+  let timer=setInterval(function(){
+    start+=increment;
+    obj.textContent=start;
+    if(start==end) clearInterval(timer);
+  },stepTime);
+}
+animateValue("projects",50,2000);
+animateValue("clients",120,2000);
+animateValue("experience",5,2000);
+
+// CONTACT FORM DEMO
+function submitForm(e){
+  e.preventDefault();
+  alert("Message sent successfully. Bonface will contact you soon.");
+}
+</script>
+
+</body>
+</html>
